@@ -1,0 +1,21 @@
+name: Scrape Table Sums
+on: [push]
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      
+      - name: Install dependencies (23f2005030@ds.study.iitm.ac.in)
+        run: npm ci
+      
+      - name: Install Playwright browsers (23f2005030@ds.study.iitm.ac.in)
+        run: npx playwright install --with-deps
+      
+      - name: Run scraper and print total
+        run: node scrape.js
